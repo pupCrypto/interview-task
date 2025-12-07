@@ -1,0 +1,35 @@
+[project]
+name = "service"
+version = "0.1.0"
+description = "This is interview test task"
+authors = [
+    {name = "Egor Bogdanov"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "django (==5.2.9)",
+    "djangorestframework (>=3.16.1,<4.0.0)",
+    "celery[redis] (>=5.6.0,<6.0.0)",
+    "pydantic-settings (>=2.12.0,<3.0.0)",
+    "redis (>=4.5.2,<4.5.5)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "psycopg2 (>=2.9.11,<3.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "gunicorn (>=23.0.0,<24.0.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+
+[tool.poetry.group.dev.dependencies]
+django-stubs = "^5.2.8"
+mypy = "^1.19.0"
+
+
+[tool.poetry.scripts]
+celery = "service.service.celery:run"
+server = "service.manage:runserver"
